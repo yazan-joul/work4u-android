@@ -175,8 +175,10 @@ public class ProfilePage extends AppCompatActivity {
     public void signout(View view) {
         FirebaseAuth.getInstance().signOut();
         Intent intent = new Intent(this, MainActivity.class);
+        // Flags must be set before startActivity. These remove every signed-in
+        // screen, so Back cannot return to them after signing out.
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
-        intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
         finish();
         Toast.makeText(ProfilePage.this, "log out successfully"
                 , Toast.LENGTH_SHORT).show();    }

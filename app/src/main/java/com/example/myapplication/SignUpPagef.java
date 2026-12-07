@@ -88,8 +88,10 @@ public class SignUpPagef extends AppCompatActivity {
                     Toast.makeText(this, "sign up successed", Toast.LENGTH_SHORT).show();
                     homePage.cUser = user;
                     Intent intent = new Intent(this, homePage.class);
+                    // Flags must be set before startActivity. These remove the
+                    // sign-up screens, so Back cannot return to them.
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                     startActivity(intent);
-                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
                     finish();
                 })
                 .addOnFailureListener(this::cancelSignUp);

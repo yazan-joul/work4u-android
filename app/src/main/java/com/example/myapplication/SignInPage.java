@@ -50,7 +50,10 @@ public class SignInPage extends AppCompatActivity {
                         public void onComplete(@NonNull Task<AuthResult> task) {
                             if (task.isSuccessful()) {
                                 MainActivity.getCUser();
-                                startActivity(new Intent(SignInPage.this, homePage.class));
+                                Intent intent = new Intent(SignInPage.this, homePage.class);
+                                // Remove the sign-in screens, so Back cannot return to them.
+                                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                                startActivity(intent);
                             } else {
                                 Toast.makeText(SignInPage.this, "sign in failed", Toast.LENGTH_SHORT).show();
                             }                        }
