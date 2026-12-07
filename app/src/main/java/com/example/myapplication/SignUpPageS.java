@@ -3,7 +3,6 @@ package com.example.myapplication;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -84,8 +83,6 @@ public class SignUpPageS extends AppCompatActivity {
         String phoneNumber = ephoneNumber.getText().toString().trim();
         String city = ecity.getText().toString().trim();
         String cv = ecv.getText().toString().trim();
-
-        Log.d("SignUpPageS", name + " ," + phoneNumber + " ," + city + " ," + cv);
 
         Intent intent = new Intent(this, SignUpPagef.class);
         intent.putExtra("name", name);

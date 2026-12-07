@@ -73,12 +73,10 @@ public class AddPostPage extends AppCompatActivity {
     public void addpost(String imageUrl) {
         Post post = new Post(FirebaseAuth.getInstance().getCurrentUser().getUid()
                 , description.getText().toString(), imageUrl);
-        Toast.makeText(this, "to here good", Toast.LENGTH_SHORT).show();
         FirebaseFirestore.getInstance().collection("Posts").add(post)
                 .addOnSuccessListener(new OnSuccessListener<DocumentReference>() {
                     @Override
                     public void onSuccess(DocumentReference documentReference) {
-                        System.out.println("entered");
                         Toast.makeText(AddPostPage.this, "post published", Toast.LENGTH_SHORT).show();
                         startActivity(new Intent(AddPostPage.this, homePage.class));
                         finish();

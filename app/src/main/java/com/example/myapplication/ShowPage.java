@@ -184,7 +184,6 @@ public class ShowPage extends AppCompatActivity {
                                         @Override
                                         public void onSuccess(DocumentSnapshot documentSnapshot) {
                                             User user = documentSnapshot.toObject(User.class);
-                                            Log.d("AppliersPage", user.toString());
                                             Lists.add(user);
                                             profileAdapter.notifyDataSetChanged();
                                         }                                    })

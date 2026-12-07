@@ -51,8 +51,6 @@ public class MainActivity extends AppCompatActivity {
                     @Override
                     public void onSuccess(DocumentSnapshot documentSnapshot) {
                         homePage.cUser = documentSnapshot.toObject(User.class);
-                        Log.d("homePage", "current user" + " => "
-                                + homePage.cUser.toString());
 
                     }
                 }).addOnFailureListener(new OnFailureListener() {

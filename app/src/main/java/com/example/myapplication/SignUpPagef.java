@@ -57,7 +57,6 @@ public class SignUpPagef extends AppCompatActivity {
                     if (task.isSuccessful()) {
                         Toast.makeText(this, "user generated", Toast.LENGTH_LONG).show();
                         id = FirebaseAuth.getInstance().getCurrentUser().getUid();
-                        Log.d("SignUpPagef=", name + " ," + phoneNumber + " ," + city + " ," + cv);
                         uploadPhoto(Uri.parse(imageview));
                     } else {
                         Toast.makeText(this, task.getException().getMessage(), Toast.LENGTH_LONG).show();
@@ -83,8 +82,6 @@ public class SignUpPagef extends AppCompatActivity {
 
         userRef.document(id).set(user)
                 .addOnSuccessListener(unused -> {
-                    Log.d("SignUpPagef", "user" + " => " + user.toString());
-
                     Toast.makeText(this, "sign up successed", Toast.LENGTH_SHORT).show();
                     homePage.cUser = user;
                     Intent intent = new Intent(this, homePage.class);

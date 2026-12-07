@@ -67,7 +67,6 @@ public class UserProfile extends AppCompatActivity {
                     @Override
                     public void onSuccess(DocumentSnapshot documentSnapshot) {
                         user = documentSnapshot.toObject(User.class);
-                        Log.d("UserProfile", "getting user data succeeded" + user.toString());
                         Picasso.get().load(user.getImageUrl()).into(imageView);
                         tname.setText(user.getName());
                         tcity.setText(user.getCity());

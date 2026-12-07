@@ -14,11 +14,6 @@ import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.database.DataSnapshot;
-import com.google.firebase.database.DatabaseError;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
-import com.google.firebase.database.ValueEventListener;
 
 public class SignInPage extends AppCompatActivity {
 
@@ -42,7 +37,7 @@ public class SignInPage extends AppCompatActivity {
         String str_email = email.getText().toString();
         String str_password = password.getText().toString();
         if (TextUtils.isEmpty(str_email) || TextUtils.isEmpty(str_password)) {
-            Toast.makeText(this, "there is an empty fieldس", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "there is an empty field", Toast.LENGTH_SHORT).show();
         } else {
             auth.signInWithEmailAndPassword(str_email, str_password)
                     .addOnCompleteListener(SignInPage.this, new OnCompleteListener<AuthResult>() {
@@ -61,20 +56,3 @@ public class SignInPage extends AppCompatActivity {
 
 
 }
-//                                DatabaseReference reference = FirebaseDatabase.getInstance().getReference().child("Users")
-//                                        .child(auth.getCurrentUser().getUid());
-//                                reference.addValueEventListener(new ValueEventListener() {
-//                                    @Override
-//                                    public void onDataChange(@NonNull DataSnapshot snapshot) {
-//                                        Intent intent = new Intent(SignInPage.this, homePage.class);
-//                                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-//
-//                                        startActivity(intent);
-//                                        finish();
-//
-//                                    }
-//
-//                                    @Override
-//                                    public void onCancelled(@NonNull DatabaseError error) {
-//                                    }
-//                                });

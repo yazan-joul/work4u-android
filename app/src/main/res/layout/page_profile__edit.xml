@@ -78,7 +78,7 @@
         android:layout_height="wrap_content"
         android:ems="10"
         android:hint="Name"
-        android:inputType="textEmailAddress"
+        android:inputType="textPersonName"
         android:selectAllOnFocus="false"
         android:singleLine="false"
         android:textColorHint="@color/black"
