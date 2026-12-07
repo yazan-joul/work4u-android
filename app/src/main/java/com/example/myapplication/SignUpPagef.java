@@ -1,22 +1,23 @@
 package com.example.myapplication;
 
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.webkit.MimeTypeMap;
 import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.annotation.IdRes;
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.myapplication.model.User;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.CollectionReference;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.storage.FirebaseStorage;
+import com.google.firebase.storage.StorageReference;
 
 public class SignUpPagef extends AppCompatActivity {
     FirebaseAuth auth;
@@ -57,32 +58,50 @@ public class SignUpPagef extends AppCompatActivity {
                         Toast.makeText(this, "user generated", Toast.LENGTH_LONG).show();
                         id = FirebaseAuth.getInstance().getCurrentUser().getUid();
                         Log.d("SignUpPagef=", name + " ," + phoneNumber + " ," + city + " ," + cv);
-                        User user = new User(id, name,phoneNumber, email, city, cv, imageview);
-
-                        userRef.document(id).set(user)
-                                .addOnSuccessListener(new OnSuccessListener<Void>() {
-                                    @Override
-                                    public void onSuccess(Void unused) {
-                                        Log.d("SignUpPagef", "user" + " => " + user.toString());
-
-                                        Toast.makeText(SignUpPagef.this, "sign up successed", Toast.LENGTH_SHORT).show();
-                                        homePage.cUser = user;
-                                        Intent intent = new Intent(SignUpPagef.this, homePage.class);
-                                        startActivity(intent);
-                                        intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                                        finish();
-                                      }                                })
-                                .addOnFailureListener(new OnFailureListener() {
-                                    @Override
-                                    public void onFailure(@NonNull Exception e) {
-                                        Toast.makeText(SignUpPagef.this, "Error", Toast.LENGTH_SHORT).show();
-                                        Log.w("SignUpPagef", "Error adding user.", task.getException());
-                                    }                                });
+                        uploadPhoto(Uri.parse(imageview));
                     } else {
                         Toast.makeText(this, task.getException().getMessage(), Toast.LENGTH_LONG).show();
                     }
                 });            }        }    }
 
+    // Runs after the account is created, so a signed-in user does the upload.
+    private void uploadPhoto(Uri photo) {
+        String extension = MimeTypeMap.getSingleton()
+                .getExtensionFromMimeType(getContentResolver().getType(photo));
+        StorageReference file = FirebaseStorage.getInstance().getReference("uploads")
+                .child(System.currentTimeMillis() + "." + extension);
+
+        file.putFile(photo)
+                .addOnSuccessListener(snapshot -> file.getDownloadUrl()
+                        .addOnSuccessListener(url -> saveUser(url.toString()))
+                        .addOnFailureListener(this::cancelSignUp))
+                .addOnFailureListener(this::cancelSignUp);
+    }
+
+    private void saveUser(String imageUrl) {
+        User user = new User(id, name, phoneNumber, email, city, cv, imageUrl);
+
+        userRef.document(id).set(user)
+                .addOnSuccessListener(unused -> {
+                    Log.d("SignUpPagef", "user" + " => " + user.toString());
+
+                    Toast.makeText(this, "sign up successed", Toast.LENGTH_SHORT).show();
+                    homePage.cUser = user;
+                    Intent intent = new Intent(this, homePage.class);
+                    startActivity(intent);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                    finish();
+                })
+                .addOnFailureListener(this::cancelSignUp);
+    }
+
+    // An account with no profile would break the app and keep the email taken,
+    // so delete it and let the user try again.
+    private void cancelSignUp(Exception e) {
+        Log.w("SignUpPagef", "Sign up failed", e);
+        Toast.makeText(this, "Sign up failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
+        auth.getCurrentUser().delete();
+    }
 
 
 

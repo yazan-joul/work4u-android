@@ -1,35 +1,23 @@
 package com.example.myapplication;
 
-import android.content.ContentResolver;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
-import android.webkit.MimeTypeMap;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.Toast;
 
 import androidx.annotation.IdRes;
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.gms.tasks.Task;
-import com.google.firebase.storage.FirebaseStorage;
-import com.google.firebase.storage.StorageReference;
-import com.google.firebase.storage.StorageTask;
-import com.google.firebase.storage.UploadTask;
 import com.squareup.picasso.Picasso;
 
 public class SignUpPageS extends AppCompatActivity {
     EditText ename, ecity, ephoneNumber, ecv;
     private Uri mImageUri;
     private final int PICK_IMAGE_REQUEST = 1;
-    private StorageReference mStorageRef;
-    private StorageTask mUploadTask;
     private ImageView imageView;
 
 
@@ -43,7 +31,6 @@ public class SignUpPageS extends AppCompatActivity {
         ecity = findViewById(R.id.SiuS_city);
         ecv = findViewById(R.id.SiuS_cv);
         imageView = findViewById(R.id.SiuS_photo);
-        mStorageRef = FirebaseStorage.getInstance().getReference("uploads");
 
     }
 
@@ -82,37 +69,10 @@ public class SignUpPageS extends AppCompatActivity {
     }
 
 
-    private String getFileExtension(Uri uri) {
-        ContentResolver cR = getContentResolver();
-        MimeTypeMap mime = MimeTypeMap.getSingleton();
-        return mime.getExtensionFromMimeType(cR.getType(uri));
-    }
-
-    public void uploadFile(View view) {
+    // Only passes the chosen photo on. It is uploaded after the account exists.
+    public void continueSignUp(View view) {
         if (mImageUri != null) {
-            StorageReference fileReference = mStorageRef.child(System.currentTimeMillis() + "." + getFileExtension(mImageUri));
-            mUploadTask = fileReference.putFile(mImageUri)
-                    .addOnSuccessListener(new OnSuccessListener<UploadTask.TaskSnapshot>() {
-                        @Override
-                        public void onSuccess(UploadTask.TaskSnapshot taskSnapshot) {
-
-                            Toast.makeText(SignUpPageS.this, "Upload successful", Toast.LENGTH_LONG).show();
-                            Task<Uri> urlTask = taskSnapshot.getMetadata().getReference().getDownloadUrl();
-                            urlTask.addOnSuccessListener(new OnSuccessListener<Uri>() {
-                                @Override
-                                public void onSuccess(Uri uri) {
-                                    toSignUpF(uri.toString());   }
-                            }).addOnFailureListener(new OnFailureListener() {
-                                @Override
-                                public void onFailure(@NonNull Exception e) {
-                                    Toast.makeText(SignUpPageS.this, e.getMessage(), Toast.LENGTH_SHORT).show();
-
-                                }                            });                        }                    })
-                    .addOnFailureListener(new OnFailureListener() {
-                        @Override
-                        public void onFailure(@NonNull Exception e) {
-                            Toast.makeText(SignUpPageS.this, e.getMessage(), Toast.LENGTH_SHORT).show();
-                        }                    });
+            toSignUpF(mImageUri.toString());
         } else {
             Toast.makeText(this, "No file selected", Toast.LENGTH_SHORT).show();
         }    }
