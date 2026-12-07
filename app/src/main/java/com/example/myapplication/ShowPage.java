@@ -50,7 +50,7 @@ public class ShowPage extends AppCompatActivity {
         type = String.valueOf(exrtas.get("type"));
         id = String.valueOf(exrtas.get("id"));
         jobId = String.valueOf(exrtas.get("jobId"));
-        if (id.equals(homePage.cid))
+        if (id.equals(homePage.currentUserId()))
             user = homePage.cUser;
         else {
             db.collection("Users").document("id").get()

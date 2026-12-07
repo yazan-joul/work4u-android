@@ -191,7 +191,7 @@ public class ProfilePage extends AppCompatActivity {
     public void showcreatedjobs(View view) {
         Intent intent = new Intent(this, ShowPage.class);
         intent.putExtra("type", "Created jobs");
-        intent.putExtra("id", homePage.cid);
+        intent.putExtra("id", homePage.currentUserId());
         startActivity(intent);
         intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
         finish();
@@ -199,7 +199,7 @@ public class ProfilePage extends AppCompatActivity {
     public void showposts(View view) {
         Intent intent = new Intent(this, ShowPage.class);
         intent.putExtra("type", "posts");
-        intent.putExtra("id", homePage.cid);
+        intent.putExtra("id", homePage.currentUserId());
         startActivity(intent);
         intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
         finish();
@@ -208,7 +208,7 @@ public class ProfilePage extends AppCompatActivity {
     public void showsavedjobs(View view) {
         Intent intent = new Intent(this, ShowPage.class);
         intent.putExtra("type", "Saved jobs");
-        intent.putExtra("id", homePage.cid);
+        intent.putExtra("id", homePage.currentUserId());
         startActivity(intent);
         intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
         finish();
@@ -222,7 +222,7 @@ public class ProfilePage extends AppCompatActivity {
                     public void onSuccess(QuerySnapshot queryDocumentSnapshots) {
                         for (QueryDocumentSnapshot documentSnapshot : queryDocumentSnapshots) {
                             Post post = documentSnapshot.toObject(Post.class);
-                            if (post.getPublisher().equals(homePage.cid)) {
+                            if (post.getPublisher().equals(homePage.currentUserId())) {
                                 postLists.add(post);
                                 break;
                             }                        }

@@ -31,8 +31,13 @@ public class homePage extends AppCompatActivity {
     private List<Post> postLists;
     private BottomNavigationView bottomNavigationView;
 
-    static String cid = FirebaseAuth.getInstance().getCurrentUser().getUid();
     public static User cUser = new User("null", "null", "null", "null", "null", "null", "null");
+
+    // Ask Firebase every time. A static field is set only once, so after signing
+    // out and in with another account it would still hold the previous user's id.
+    static String currentUserId() {
+        return FirebaseAuth.getInstance().getCurrentUser().getUid();
+    }
 
 
     @Override

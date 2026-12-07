@@ -85,7 +85,7 @@ public class ProfilePageEdit extends AppCompatActivity {
         changes.put("cv", ecv.getText().toString().trim());
         changes.put("imageUrl", imageUri);
 
-        FirebaseFirestore.getInstance().collection("Users").document(homePage.cid).update(changes)
+        FirebaseFirestore.getInstance().collection("Users").document(id).update(changes)
                 .addOnSuccessListener(new OnSuccessListener<Void>() {
                     @Override
                     public void onSuccess(Void unused) {
