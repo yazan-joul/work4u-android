@@ -13,3 +13,9 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Not for the public repository
+app/google-services.json
+.idea/
+*.jks
+*.keystore
