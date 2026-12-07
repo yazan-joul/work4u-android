@@ -15,7 +15,6 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.example.myapplication.model.User;
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
@@ -26,6 +25,9 @@ import com.google.firebase.storage.StorageReference;
 import com.google.firebase.storage.StorageTask;
 import com.google.firebase.storage.UploadTask;
 import com.squareup.picasso.Picasso;
+
+import java.util.HashMap;
+import java.util.Map;
 
 public class ProfilePageEdit extends AppCompatActivity {
     EditText ename, eemail, ephonenumber, ecity, ecv;
@@ -73,14 +75,17 @@ public class ProfilePageEdit extends AppCompatActivity {
         progressBar.setMessage("loading ...");
         progressBar.show();
 
-        User user = new User(id, ename.getText().toString().trim()
-                , ephonenumber.getText().toString().trim()
-                , eemail.getText().toString().trim()
-                , ecity.getText().toString().trim(),
-                ecv.getText().toString().trim(),
-                imageUri);
+        // Update only the fields on this screen. Writing a whole new User would
+        // replace the record and erase the saved jobs.
+        Map<String, Object> changes = new HashMap<>();
+        changes.put("name", ename.getText().toString().trim());
+        changes.put("phone_number", ephonenumber.getText().toString().trim());
+        changes.put("email", eemail.getText().toString().trim());
+        changes.put("city", ecity.getText().toString().trim());
+        changes.put("cv", ecv.getText().toString().trim());
+        changes.put("imageUrl", imageUri);
 
-        FirebaseFirestore.getInstance().collection("Users").document(homePage.cid).set(user)
+        FirebaseFirestore.getInstance().collection("Users").document(homePage.cid).update(changes)
                 .addOnSuccessListener(new OnSuccessListener<Void>() {
                     @Override
                     public void onSuccess(Void unused) {
